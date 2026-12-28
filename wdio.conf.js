@@ -11,8 +11,6 @@ exports.config = {
     ]
   ],
   reporters: [
-    'cucumberjs-json',
-
     ['cucumberjs-json', {
       jsonFolder: 'Reports/',
       language: 'en',
@@ -42,6 +40,7 @@ exports.config = {
 
   capabilities: [
     {
+      'wdio:enforceWebDriverClassic': true,
       'LT:Options': {
         maxInstances: 5,
         browserName: 'Chrome',
@@ -71,30 +70,23 @@ exports.config = {
   framework: 'cucumber',
 
   cucumberOpts: {
-    requireModules: ['./babel/register.js'],
     require: ['./StepDefinations/*.spec.js'],        // <string[]> (file/dir) require files before executing features
     backtrace: false,   // <boolean> show full backtrace for errors
-    compiler: ['./babel/register.js'],       // <string[]> ("extension:module") require files with the given EXTENSION after requiring MODULE (repeatable)
     dryRun: false,      // <boolean> invoke formatters without executing steps
     failFast: false,    // <boolean> abort the run on first failure
-    format: ['pretty'], // <string[]> (type[:path]) specify the output format, optionally supply PATH to redirect formatter output (repeatable)
     colors: true,       // <boolean> disable colors in formatter output
     snippets: true,     // <boolean> hide step definition snippets for pending steps
     source: true,       // <boolean> hide source uris
     profile: [],        // <string[]> (name) specify the profile to use
     strict: false,      // <boolean> fail if there are any undefined or pending steps
-    tags: ['@LambdaDemo', '@ToDo', '@google'],           // <string[]> (expression) only execute the features or scenarios with tags matching the expression
     timeout: 60000,     // <number> timeout for step definitions
     ignoreUndefinedDefinitions: false, // <boolean> Enable this config to treat undefined definitions as warnings.
     tagsInTitle: []
   },
 
-  afterScenario: function (result) {
-    if (result.passed === true) {
-      driver.executeScript('lambda-status=passed');
-    } else {
-      driver.executeScript('lambda-status=failed');
-    }
+  afterScenario: async function (world, result) {
+    const status = result.passed ? 'passed' : 'failed';
+    await driver.executeScript(`lambda-status=${status}`, []);
     // CLEAR LOCAL DATA AFTER TEST
   },
 

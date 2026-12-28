@@ -14,7 +14,7 @@ concurrency: 1
 
 runtime:
   language: node
-  version: "14"
+  version: "24"
 
 pre:
   - npm install
@@ -43,7 +43,7 @@ testDiscovery:
   args:
     featureFilePaths: Features/
     frameWork: java
-    specificTags: ["@ToDoOne", "@ToDoTwo", "@ToDoThree"]
+    specificTags: ["@ToDoOne", "@ToDoTwo", "@ToDoThree", "@GoogleSearch", "@Demo"]
 
 testRunnerCommand: npx wdio wdio.conf.js --spec=$test
 
