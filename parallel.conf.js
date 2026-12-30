@@ -32,10 +32,10 @@ exports.config = {
 
     maxInstances: 10,
     commonCapabilities: {
-        
+        'wdio:enforceWebDriverClassic': true
       },
     capabilities: [{
-        maxInstances: 5,
+        'wdio:maxInstances': 5,
         browserName: 'firefox',
         browserVersion:'latest-1'
     },
@@ -71,20 +71,16 @@ exports.config = {
     framework: 'cucumber',
 
     cucumberOpts: {
-        requireModules: ['./babel/register.js'],
         require: ['./StepDefinations/*.spec.js'],        // <string[]> (file/dir) require files before executing features
         backtrace: false,   // <boolean> show full backtrace for errors
-        compiler: ['./babel/register.js'],       // <string[]> ("extension:module") require files with the given EXTENSION after requiring MODULE (repeatable)
         dryRun: false,      // <boolean> invoke formatters without executing steps
         failFast: false,    // <boolean> abort the run on first failure
-        format: ['pretty'], // <string[]> (type[:path]) specify the output format, optionally supply PATH to redirect formatter output (repeatable)
         colors: true,       // <boolean> disable colors in formatter output
         snippets: true,     // <boolean> hide step definition snippets for pending steps
         source: true,       // <boolean> hide source uris
         profile: [],        // <string[]> (name) specify the profile to use
         strict: false,      // <boolean> fail if there are any undefined or pending steps
         timeout: 60000,     // <number> timeout for step definitions
-        tags: ['@LambdaDemo','@ToDo','@google'],  
         ignoreUndefinedDefinitions: false, // <boolean> Enable this config to treat undefined definitions as warnings.
         tagsInTitle:['Perform action in ToDo page','Search lambdaTest on Google']
     },

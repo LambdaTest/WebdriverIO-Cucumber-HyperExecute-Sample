@@ -18,6 +18,10 @@ pre:
 cacheKey: '{{ checksum "package-lock.json" }}'
 cacheDirectories:
   - node_modules
+
+runtime:
+  language: node
+  version: "24"
   
 mergeArtifacts: true
 
@@ -38,7 +42,7 @@ testDiscovery:
   args:
     featureFilePaths: Features/
     frameWork: java
-    specificTags: ["@ToDoOne", "@ToDoTwo", "@ToDoThree"]
+    specificTags: ["@ToDoOne", "@ToDoTwo", "@ToDoThree", "@GoogleSearch", "@Demo"]
 
 testRunnerCommand: npx wdio wdio.conf.js --spec=$test
 

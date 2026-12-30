@@ -20,7 +20,7 @@ cacheDirectories:
 
 runtime:
   language: node
-  version: "14"
+  version: "24"
 
 mergeArtifacts: true
 
@@ -37,11 +37,11 @@ partialReports:
     frameworkName: extent
 
 matrix:
-  os: [linux]
+  os: [mac]
   count: [1,2]
-  tests: [ "Features/ToDo.feature:7","Features/ToDo.feature:21","Features/ToDo.feature:35"]
+  tests: ["Features/ToDo.feature:7", "Features/GoogleSearch.feature", "Features/Demo.feature"]
 
 testSuites:
-  - npx wdio wdio.conf.js --spec=$test
+  - npx wdio wdio.conf.js --spec=$tests
 
 jobLabel: [selenium-webdriverIO, mac, matrix]
