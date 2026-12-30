@@ -1,12 +1,8 @@
 const { Given, When, Then, Before, BeforeAll, After, AfterAll, setDefaultTimeout } = require("@cucumber/cucumber")
 
 Given(/^I am at login page$/, async function () {
-    await browser.url('https://www.lambdatest.com/automation-demos/')
-    for( var i=0; i<600; i++){
-        await browser.getTitle()
-        await browser.getTitle()
-    }
-    
+    await browser.url('https://www.testmuai.com/automation-demos/')
+    await $('#username').waitForDisplayed()
 });
 
 Then(/^Enter the username and accesskey$/, async function () {
@@ -20,7 +16,7 @@ Then(/^I perform action at Demo Page$/, async function () {
     const loginbutton = await $('#newapply button')
     await loginbutton.click()
     const displaypage = await $('#developer-name')
-    await displaypage.isDisplayed()
+    await displaypage.waitForDisplayed()
     await displaypage.setValue('demo@lambdatest.com');
     const random= await $('#month')
     await random.click()

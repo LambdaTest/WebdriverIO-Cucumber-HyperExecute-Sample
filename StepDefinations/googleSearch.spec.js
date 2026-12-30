@@ -2,16 +2,7 @@ const { Given, When, Then, Before, BeforeAll, After, AfterAll, setDefaultTimeout
 
 Given(/^I am at google search page$/, async function () {
     await browser.url("https://www.google.com");
-    
-    for( var i=0; i<600; i++){
-        await browser.getTitle()
-        await browser.getTitle()
-    }
-        
-    
-  
-
-
+    await $('[name="q"]').waitForDisplayed();
 });
 
 Then(/^I click on google serach box$/, async function () {
